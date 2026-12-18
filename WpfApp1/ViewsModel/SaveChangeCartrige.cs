@@ -4,11 +4,12 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using WpfApp1.View;
 using WpfApp1.Models;
-using WpfApp1.Classes;
 using System.Windows;
 using System.ComponentModel.DataAnnotations;
 using System.Windows.Controls;
-using WebApplication2.Models;
+using ClassLibrary.Entities;
+using System.Net.Http;
+using System.Net.Http.Json;
 
 namespace WpfApp1.ViewsModel
 {
@@ -57,13 +58,10 @@ namespace WpfApp1.ViewsModel
             ComboBoxItem selectedStatus = (ComboBoxItem)editwindow.Edit_Status.SelectedItem;
             cartriges.Status = selectedStatus.Tag.ToString();
             cartriges.Printers = null;
-            
-            using (var db = new DbConext()) 
-            {
-                db.Cartriges.Update(cartriges);
-                await db.SaveChangesAsync();
-            }
-            return true;
+
+            using var client = new HttpClient { BaseAddress = new Uri("https://localhost:7171/") };
+            var response = await client.PutAsJsonAsync("api/cartridge", cartriges);
+            return response.IsSuccessStatusCode;
 
         }
     }

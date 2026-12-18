@@ -16,15 +16,14 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WebApplication2.Models;
+using System.Net.Http;
+using System.Net.Http.Json;
 
 namespace WpfApp1
 {
     
     public partial class LoginWindow : Window
     {
-        private readonly string connectionString = "Server = srv-sql2; Database=user97_1;User Id = user97; Password=tecuser97;TrustServerCertificate=True;";
-        private readonly DbConext dbConext = new DbConext();
 
         public LoginWindow()
         {
@@ -32,13 +31,60 @@ namespace WpfApp1
             this.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         }
 
-        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        private async void LoginButton_Click(object sender, RoutedEventArgs e)
         {
-            string role = Role.Text;
-            string name = Name.Text;
-            string pass = password.Text;
-            dbConext.Logout(name,role,pass);
-             
+            bool IsAdmin = true;
+            var client = new HttpClient();
+
+            var logindata = new
+            {
+                name = Name.Text,
+                role = Role.Text,
+                password = Password.Password,
+                mail = ""
+            };
+
+            string role = logindata.role.ToLower();
+            if (role != "admin")
+                IsAdmin = false;
+
+            var response = await client.PostAsJsonAsync("https://localhost:7171/api/auth/login", logindata);
+
+            if (response.IsSuccessStatusCode)
+            {
+                MainWindow mainWindow = new MainWindow(IsAdmin);
+                mainWindow.Show();
+                this.Close();
+            }
+            else 
+            {
+                string error = await response.Content.ReadAsStringAsync();
+                MessageBox.Show($"Ошибка {(int)response.StatusCode}: {error}");
+            } 
+        }
+        private void GotFocus_Click(object sender, RoutedEventArgs e) 
+        {
+            if (sender is TextBox textBox) 
+            {
+                if (textBox.Text == "Your Name" || textBox.Text == "Your Role" || textBox.Text == "Your Password") 
+                {
+                    textBox.Text = "";
+                }
+            }
+        }
+        private void LostFocus_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBox textBox && string.IsNullOrWhiteSpace(textBox.Text))
+            {
+                textBox.Text = textBox.Tag?.ToString();
+            }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            RegistrationWindow regWindow = new RegistrationWindow();
+            regWindow.Show();
+            this.Close();
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
-namespace WpfApp1.Classes
+namespace ClassLibrary.Entities
 {
     public class Printers
     {

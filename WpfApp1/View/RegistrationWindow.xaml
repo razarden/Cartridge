@@ -5,8 +5,184 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="RegistrationWindow" Height="450" Width="800">
-    <Grid>
-        
+        Height="400" Width="620"
+        Background="#dfe8f0"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="false"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid >
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Grid.RowSpan="1" Grid.ColumnSpan="2"
+                    Padding="5">
+                <StackPanel Orientation="Horizontal" Margin="10 0 0 0"/>
+            </Border>
+            <Border Grid.Row="1" Grid.ColumnSpan="1">
+                <Image Stretch="Fill" Source="/Assets/CartridgeregisterImage.png"/>
+            </Border>
+            
+            <!--Блок регистрации-->
+            <Border Grid.Row="1" Grid.Column="1" Padding="20"
+                    Background="White">
+                <StackPanel>
+                    <TextBlock Text="Регистрация" FontSize="27"
+                               FontFamily="Inter" FontWeight="Bold"
+                               Margin="0 0 0 5"/>
+                    <TextBlock Text="Создайте учетную запись для начала работы"
+                               FontSize="15" FontFamily="Inter" FontWeight="DemiBold"/>
+                    <StackPanel Margin="0 20 0 0" Orientation="Horizontal">
+                        <Image Source="/Assets/user.png" Height="20"/>
+                        <Border Margin="10 0 0 0" Width="300" BorderBrush="Gray"
+                                BorderThickness="1" CornerRadius="3"
+                                Height="30">
+                            <TextBox x:Name="Name"
+                                Text="Имя пользователя" Foreground="Gray"
+                             BorderBrush="Transparent"  
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="Black"
+                                     Margin="5 0 0 0" Tag="Имя пользователя"
+                                     GotFocus="GotFocus_Click"
+                                     LostFocus="LostFocus_Click"/>
+                        </Border>
+                    </StackPanel>
+                   
+                    
+                    <StackPanel Margin="0 15 0 0" Orientation="Horizontal">
+                        <Image Source="/Assets/password.png" Height="25"
+                               Margin="-2 0 10 0"/>
+                        <Border Width="300" BorderBrush="Gray"
+                            BorderThickness="1" CornerRadius="3"
+                            Height="30" Margin="-3 0">
+                            <Grid>
+                                <TextBox x:Name="passtext" 
+                                    Text="Пароль"
+                                    VerticalAlignment="Center" Margin="7 0 0 0"
+                                    Foreground="Gray"
+                                    Tag="Пароль"
+                                    BorderBrush="Transparent"
+                                    GotFocus="GotFocus_Click"
+                                    LostFocus="LostFocus_Click"/>
+                            </Grid>
+                          
+                        </Border>
+                         
+                    </StackPanel>
+
+                    <StackPanel Margin="0 15 0 0" Orientation="Horizontal">
+                        <Image Source="/Assets/password.png" Height="27"
+                            Margin="-2 0 10 0"/>
+                        <Border Width="300" BorderBrush="Gray"
+                                BorderThickness="1" CornerRadius="3"
+                                Height="30" Margin="-3 0">
+                            <Grid>
+                                <TextBox x:Name="pass2"
+                                    BorderBrush="Transparent"  
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="Black"
+                                     Margin="5 0 0 0" Text="Подтвердите пароль"
+                                     Foreground="Gray"
+                                         Tag="Подтвердите пароль"
+                                    GotFocus="GotFocus_Click"
+                                    LostFocus="LostFocus_Click">
+                                </TextBox>
+
+                            </Grid>
+                        </Border>
+                         
+                    </StackPanel>
+                    
+                    <StackPanel Margin="0 15 0 0" Orientation="Horizontal">
+                        <Image Source="/Assets/mail.png" Height="25"
+                    Margin="-1 0 10 0"/>
+                        <Border Width="300" BorderBrush="Gray"
+                            BorderThickness="1" CornerRadius="3"
+                            Height="30" Margin="-3 0">
+                            <TextBox x:Name="mail"
+                                Text="Электронная почта" Foreground="Gray"
+                             BorderBrush="Transparent"  
+                                     VerticalAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     CaretBrush="Black"
+                                     Margin="5 0 0 0"
+                                    Tag="Электронная почта" 
+                                    GotFocus="GotFocus_Click"
+                                    LostFocus="LostFocus_Click">
+                            </TextBox>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0 15 0 0" Orientation="Horizontal">
+                        <Border Background="#3e5bed" Margin="32 0 0 0"
+                                BorderBrush="Gray" BorderThickness="1"
+                                CornerRadius="4">
+                            <Button x:Name="RegButton" 
+                                    Content="Зарегистрироваться"
+                                    Background="Transparent"
+                                    Foreground="White"
+                                    Height="27"  Width="140"
+                                    FontWeight="DemiBold"
+                                    VerticalAlignment="Center"
+                                    BorderBrush="Transparent" Click="RegButton_Click"/>
+                        </Border>
+                        <Border Background="#e4e8f5" Margin="20 0 0 0"
+                                BorderBrush="Gray" BorderThickness="1"
+                                CornerRadius="4">
+                            <Button x:Name="Exit_Button" 
+                                Content="Отмена"
+                                Background="Transparent"
+                                Foreground="Black"
+                                Height="27"  Width="120"
+                                FontWeight="DemiBold"
+                                VerticalAlignment="Center"
+                                BorderBrush="Transparent"
+                                 />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

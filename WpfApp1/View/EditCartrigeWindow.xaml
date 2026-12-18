@@ -116,37 +116,34 @@
                                 <TextBlock Text="Новый" Foreground="Black"/>
                             </StackPanel>
                         </ComboBoxItem>
-                        <ComboBoxItem Tag="Готов к работе">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse Width="10" Height="10" Fill="#059669" Margin="0,0,10,0"/>
-                                <TextBlock Text="Готов к работе" Foreground="Black"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                        <ComboBoxItem Tag="В работе">
+
+                        <ComboBoxItem Tag="В использовании">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse Width="10" Height="10" Fill="#3B82F6" Margin="0,0,10,0"/>
-                                <TextBlock Text="В работе" Foreground="Black"/>
+                                <TextBlock Text="В использовании" Foreground="Black"/>
                             </StackPanel>
                         </ComboBoxItem>
-                        <ComboBoxItem Tag="Пустой"> 
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse Width="10" Height="10" Fill="#F59E0B" Margin="0,0,10,0"/>
-                                <TextBlock Text="Пустой" Foreground="Black"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                        <ComboBoxItem Tag="За заправке">
+
+                        <ComboBoxItem Tag="На заправке">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse Width="10" Height="10" Fill="#8B5CF6" Margin="0,0,10,0"/>
                                 <TextBlock Text="На заправке" Foreground="Black"/>
                             </StackPanel>
                         </ComboBoxItem>
-                        <ComboBoxItem Tag="Списан">
+
+                        <ComboBoxItem Tag="Пустой">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse Width="10" Height="10" Fill="#6B7280" Margin="0,0,10,0"/>
-                                <TextBlock Text="Списан" Foreground="Black"/>
+                                <TextBlock Text="Пустой" Foreground="Black"/>
                             </StackPanel>
                         </ComboBoxItem>
-                        
+                        <ComboBoxItem Tag="Утилизирован">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse Width="10" Height="10" Fill="Red" Margin="0,0,10,0"/>
+                                <TextBlock Text="Утилизирован" Foreground="Black"/>
+                            </StackPanel>
+                        </ComboBoxItem>
+
                     </ComboBox>
                 </Border>
             </StackPanel>

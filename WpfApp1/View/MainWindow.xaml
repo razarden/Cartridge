@@ -8,13 +8,15 @@
         Height="550" Width="1000">
 
     <Window.Resources>
+
         <Style x:Key="SideMenuRadioStyle" TargetType="RadioButton">
-            <Setter Property="Height" Value="35"/>
+            <Setter Property="Height" Value="32"/>
             <Setter Property="Margin" Value="0,2"/>
             <Setter Property="Foreground" Value="#1E293B"/>
             <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
@@ -24,20 +26,29 @@
                         ClipToBounds="True">
                             <ContentPresenter VerticalAlignment="Center"/>
                         </Border>
+
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="ItemBorder"
+                                Property="Background"
+                                Value="#F1F5F9"/>
                             </Trigger>
+
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#E0E7FF"/>
-                                <Setter Property="Foreground" Value="#1D4ED8"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter TargetName="ItemBorder"
+                                Property="Background"
+                                Value="#E0E7FF"/>
+                                <Setter Property="Foreground"
+                                Value="#1D4ED8"/>
+                                <Setter Property="FontWeight"
+                                Value="Bold"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
     </Window.Resources>
 
 
@@ -72,12 +83,12 @@
                         BorderThickness="0,0,1,0"
                         Margin="0 0 10 0"
                         Padding="5"
-                        Width="120">
+                        Width="108">
 
                     <StackPanel x:Name="BurgerMenu">
 
                         <ToggleButton x:Name="BurgerToggle"
-                                      Width="30" Height="30"
+                                      Width="27" Height="27"
                                       HorizontalAlignment="Left"
                                       Background="Transparent"
                                       BorderThickness="0"
@@ -94,7 +105,8 @@
                                             <DoubleAnimation 
                                                 Storyboard.TargetName="BurgerMenuContainer"
                                                 Storyboard.TargetProperty="Width"
-                                                From="120" To="40" Duration="0:0:0.2"/>
+                                                From="108" To="36"
+                                                Duration="0:0:0.2"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
@@ -102,15 +114,17 @@
                                     <BeginStoryboard>
                                         <Storyboard>
                                             <DoubleAnimation 
-                                             Storyboard.TargetName="BurgerMenuContainer"
-                                             Storyboard.TargetProperty="Width"
-                                             From="40" To="120" Duration="0:0:0.2"/>
+                                                Storyboard.TargetName="BurgerMenuContainer"
+                                                Storyboard.TargetProperty="Width"
+                                                From="36" To="108"
+                                                Duration="0:0:0.2"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
                             </ToggleButton.Triggers>
                         </ToggleButton>
-                        <RadioButton IsChecked="True" Style="{StaticResource SideMenuRadioStyle}">
+                        <RadioButton IsChecked="True" 
+                                     Style="{StaticResource SideMenuRadioStyle}">
                             <StackPanel Orientation="Horizontal">
                                 <Border Width="30" Height="30">
                                     <Image Source="/Assets/house.png"
@@ -119,65 +133,51 @@
                                            Margin="6 0 0 0"
                                            Height="16" Width="16"/>
                                 </Border>
-                                <TextBlock Text="Главная" FontSize="12" 
+                                <TextBlock Text="Картриджи" FontSize="11" 
                                            VerticalAlignment="Center"
-                                           Margin="0,0,10,0"/>
+                                           Margin="-5,0,10,0"/>
                             </StackPanel>
                         </RadioButton>
+
                         <RadioButton Style="{StaticResource SideMenuRadioStyle}">
                             <StackPanel Orientation="Horizontal">
-                                <Border Width="30" Height="30">
-                                    <Image Source="/Assets/kaplya.png" 
-                                           Stretch="Uniform" 
-                                           Height="16" 
-                                           HorizontalAlignment="Left"
-                                           Width="16"
-                                           Margin="6 0 0 0"/>
-                                </Border>
-                                <TextBlock Text="Картриджи" FontSize="12" 
-                                           VerticalAlignment="Center" 
-                                           Margin="0,0,10,0"/>
-                            </StackPanel>
-                        </RadioButton>
-                        <RadioButton Style="{StaticResource SideMenuRadioStyle}">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="30" Height="30">
+                                <Border Width="27" Height="27">
                                     <Image Source="/Assets/printers.png" 
                            Stretch="Uniform"
                                            HorizontalAlignment="Left"
                                            Margin="6 0 0 0"
                                            Height="16" Width="16"/>
                                 </Border>
-                                <TextBlock Text="Принтеры" FontSize="12" 
+                                <TextBlock Text="Принтеры" FontSize="11" 
                                            VerticalAlignment="Center" 
-                                           Margin="0,0,10,0"/>
+                                           Margin="-1,0,10,0"/>
                             </StackPanel>
                         </RadioButton>
-                        
+
                         <RadioButton Style="{StaticResource SideMenuRadioStyle}">
                             <StackPanel Orientation="Horizontal">
-                                <Border Width="30" Height="30">
+                                <Border Width="27" Height="27">
                                     <Image Source="/Assets/otcheti.png" 
                            Stretch="Uniform" 
                                            HorizontalAlignment="Left"
                                            Margin="6 0 0 0"
                                            Height="16" Width="16"/>
                                 </Border>
-                                <TextBlock Text="Отчеты" FontSize="12" 
+                                <TextBlock Text="Отчеты" FontSize="11" 
                                            VerticalAlignment="Center" 
                                            Margin="0,0,10,0"/>
                             </StackPanel>
                         </RadioButton>
                         <RadioButton Style="{StaticResource SideMenuRadioStyle}">
                             <StackPanel Orientation="Horizontal">
-                                <Border Width="30" Height="30">
+                                <Border Width="27" Height="27">
                                     <Image Source="/Assets/settings.png" 
                            Stretch="Uniform" 
                                            HorizontalAlignment="Left"
                                            Margin="6 0 0 0"
                                            Height="16" Width="16"/>
                                 </Border>
-                                <TextBlock Text="Настройки" FontSize="12"
+                                <TextBlock Text="Настройки" FontSize="11"
                                            VerticalAlignment="Center"
                                            Margin="0,0,10,0"/>
                             </StackPanel>
@@ -185,25 +185,41 @@
                     </StackPanel>
                 </Border>
 
-                <StackPanel Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="White" Margin="0,0,0,10">
+                <StackPanel Grid.Row="1" Grid.RowSpan="2" 
+                            Grid.Column="1"
+                            Background="White"
+                            Margin="-4,0,0,10">
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="40"/>
                             <RowDefinition Height="30"/>
-                            <RowDefinition Height="100"/>
+                            <RowDefinition Height="23"/>
+                            <RowDefinition Height="87"/>
                             <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
-                            <RowDefinition Height="130"/>
+                            <RowDefinition Height="190"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
                         <TextBlock 
                            Text="Обзор" 
-                           FontSize="22" 
-                           Margin="10,10,5,0"
-                           Height="30"
+                           FontSize="18" 
+                           Margin="10,3,5,0"
+                           Height="25"
                            VerticalAlignment="Top"
                            FontWeight="Bold"/>
-                        <Border Grid.Row="1" Margin="10,5,10,0" BorderBrush="Gray"
+
+
+                        <Image x:Name="Export_Image" Source="/Assets/export.png" Height="14" 
+       Width="14"  HorizontalAlignment="Left" Margin="686,8,0,8" Opacity="0.8" 
+                               MouseLeftButtonDown="Export_Click" RenderTransformOrigin="0.021,0.516">
+                            <Image.ToolTip>
+                                Экспорт документа
+                            </Image.ToolTip>
+                        </Image>
+
+
+
+                        <Border Grid.Row="1" Margin="10,3,10,0" 
+                                BorderBrush="Gray"
                                 BorderThickness="1">
                             <StackPanel Orientation="Horizontal">
                                 <Image Source="https://cdn-icons-png.flaticon.com/128/2414/2414255.png"
@@ -211,7 +227,7 @@
                                 <TextBox x:Name="search_text"
                                      Margin="0 0 0 0"
                                      Text="Поиск по модели, принтеру..." 
-                                     FontSize="13"
+                                     FontSize="10"
                                      Opacity="0.9"
                                      BorderThickness="0"
                                      VerticalContentAlignment="Center"
@@ -229,125 +245,170 @@
                         </Border>
                         <StackPanel Orientation="Horizontal" 
                                     Grid.Row="2"
-                                    Margin="0,10,0,25">
+                                    Margin="0,15,0,20">
                             <Grid Margin="10 5 " 
-                                      Width="150"
-                                      Background="#F1F4F9">
+                                      Width="96"
+                                      Background="#F1F4F9" Height="42">
                                 <!--Image-->
                                 <Image Source="/Assets/cartrige.png" 
                                        HorizontalAlignment="Left" 
-                                       Height="20"
-                                       Margin="25 0 0 0"
+                                       Height="16"
+                                       Margin="6,10,0,16"
                                        Stretch="Uniform"/>
-                                <TextBlock Height="20" 
-                                           Width="20"
-                                           Text="5"
-                                           FontSize="18"
+                                <TextBlock x:Name="Total_text"
+                                           Text="0"
+                                           FontSize="14"
                                            FontWeight="Bold"
-                                           Margin="0 -10 20 0"/>
-                                <TextBlock Text="Всего картриджей"
-                                           Height="20" 
-                                           Width="120"
-                                           Margin="42,31,-38,-6"
+                                           Margin="44,9,32,16"/>
+                                <TextBlock Text="Всего:"
+                                           Height="15"
+                                           Margin="35,27,10,0"
                                            FontSize="10" RenderTransformOrigin="-0.104,-0.676"/>
 
                             </Grid>
                             <Grid Margin="10 5 " 
-                                  Width="150"
-                                  Background="#F1F4F9">
+                                  Width="96"
+                                  Background="#F1F4F9" Height="42">
                                 <!--Image-->
 
                                 <Image Source="/Assets/green.png" 
                                    HorizontalAlignment="Left" 
-                                   Height="13"
-                                   Margin="30 0 0 5"
-                                   Stretch="Uniform"/>
-                                <TextBlock Height="20" 
-                                   Width="20"
-                                   Text="3"
-                                   FontSize="18"
+                                   Height="11"
+                                    
+                                   Margin="3,11,0,20"
+                                   Stretch="Uniform" Width="27"/>
+                                <TextBlock x:Name="New_Text"
+                                   Text="0"
+                                   FontSize="14"
                                    FontWeight="Bold"
-                                   Margin="0 -10 20 0"/>
-                                <TextBlock Text="В наличии"
-                                   Height="20" 
-                                   Width="120"
-                                   Margin="55,39,-25,1"
+                                   Margin="40,7,32,16"/>
+                                <TextBlock Text="Новый"
+                                   Height="15"
+                                   Margin="31,25,5,0"
                                    FontSize="10"/>
 
                             </Grid>
                             <Grid Margin="10 5 " 
-                                  Width="150"
-                                  Background="#F1F4F9">
+                                  Width="96"
+                                  Background="#F1F4F9" Height="42">
                                 <!--Image-->
 
-                                <Image Source="/Assets/orange.png" 
-                                   HorizontalAlignment="Left" 
-                                   Height="13"
-                                   Margin="30 0 0 5"
-                                   Stretch="Uniform"/>
-                                <TextBlock Height="20" 
-                                   Width="20"
-                                   Text="3"
-                                   FontSize="18"
+                                <Ellipse Width="10" 
+                                         Height="10" 
+                                         Fill="#3B82F6" 
+                                         Margin="10,11,76,21" RenderTransformOrigin="1.049,-0.163"/>
+                                <TextBlock x:Name="Use_text"
+                                   Text="0"
+                                   FontSize="14"
                                    FontWeight="Bold"
-                                   Margin="0 -10 20 0"/>
-                                <TextBlock Text="Низкий уровень"
-                                   Height="20" 
-                                   Width="120"
-                                   Margin="55,39,-25,1"
+                                   Margin="41,6,35,16"/>
+                                <TextBlock Text="Используется"
+                                   Height="15"
+                                   Margin="15,24,-11,1"
                                    FontSize="10"/>
 
                             </Grid>
                             <Grid Margin="10 5 " 
-                              Width="150"
-                              Background="#F1F4F9">
+                              Width="96"
+                              Background="#F1F4F9" Height="42">
                                 <!--Image-->
 
-                                <Image Source="/Assets/gray.png" 
-                                   HorizontalAlignment="Left" 
-                                   Height="13"
-                                   Margin="30 0 0 5"
-                                   Stretch="Uniform"/>
-                                <TextBlock Height="20" 
-                                   Width="20"
-                                   Text="1"
-                                   FontSize="18"
+                                <Ellipse Width="10" 
+                                         Height="10" 
+                                         Fill="#8B5CF6" 
+                                         Margin="6,13,80,19"/>
+                                <TextBlock x:Name="Zapravka_text"
+                                   Text="0"
+                                   FontSize="14"
                                    FontWeight="Bold"
-                                   Margin="0 -10 20 0"/>
+                                   Margin="44,8,32,18"/>
+                                <TextBlock Text="На заправке"
+                                   Height="15"
+                                   Margin="19,26,7,1"
+                                   FontSize="10"/>
+                            </Grid>
+                            <Grid Margin="10 5 " 
+                              Width="96"
+                              Background="#F1F4F9" Height="42">
+
+                                <Ellipse Width="10" 
+                                         Height="10" 
+                                         Fill="#6B7280" 
+                                         Margin="10,14,76,18"/>
+                                <TextBlock x:Name="Empty_text"
+                               Text="0"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Margin="41,9,37,16"/>
                                 <TextBlock Text="Пустой"
-                                   Height="20" 
-                                   Width="120"
-                                   Margin="55,39,-25,1"
-                                   FontSize="10"/>
+                               Height="15"
+                               Margin="28,27,17,0"
+                               FontSize="10"/>
+                            </Grid>
+                            <Grid Margin="10 5 " 
+                              Width="95"
+                              Background="#F1F4F9" Height="42">
+                                <!--Image-->
+
+                                <Ellipse Width="10" 
+                                         Height="10" 
+                                         Fill="Red" 
+                                         Margin="10,15,75,17"/>
+                                <TextBlock x:Name="Ytil_text"
+                               Text="0"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Margin="42,10,36,15"/>
+                                <TextBlock Text="Утилизирован"
+                               Height="12"
+                               Margin="21,25,4,1"
+                               FontSize="10"/>
                             </Grid>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal"
-                                    Grid.Row="2"
-                                    Margin="10,80,12,15" Grid.RowSpan="2" 
-                                    RenderTransformOrigin="0.503,0.764"
-                                     >
-                            <TextBlock Text="Картриджи" 
-                                FontSize="13"
-                                Margin="12 5 0 10" Height="23"
-                                />
+                        <Grid Grid.Row="2" Grid.RowSpan="2" Margin="10,80,12,15">
+                            <Grid.ColumnDefinitions>
 
-                            <StackPanel Orientation="Horizontal" Width="130"
-                                        Margin="470 0 0 0"
-                                         >
-                                <Image Source="https://cdn-icons-png.flaticon.com/128/6998/6998878.png"
-                                   Height="16" Width="16" Stretch="Uniform"
-                                    />
-                                <TextBlock Text="Добавить картридж"
-                                   FontSize="11"
-                                   Margin="5,5,0,0" 
-                                   Height="22"
-                                   TextAlignment="Center" 
-                                   />
+                                <ColumnDefinition Width="*" />
+
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Текст слева (TextTrimming защитит от наезда, если окно станет совсем узким) -->
+                            <TextBlock Grid.Column="0" 
+               Text="Картриджи" 
+               FontSize="11" 
+               Margin="5,0,10,0" 
+               VerticalAlignment="Center"
+               TextTrimming="CharacterEllipsis" Height="17" />
+
+                            <!-- Блок справа: останется в правом углу при любой ширине меню -->
+                            <StackPanel Grid.Column="1" 
+                                Orientation="Horizontal" 
+                                HorizontalAlignment="Right" 
+                                VerticalAlignment="Center"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="AddCartridgeInDB_Click"
+                                        Margin="0 -7 0 0">
+                                <Path x:Name="AddCartrige_Image"
+                                  Data="M 6.5,1 L 6.5,12 M 1,6.5 L 12,6.5" 
+                                  Stroke="Black" 
+                                  StrokeThickness="1.8" 
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Width="13" Height="13" 
+                                  VerticalAlignment="Center" 
+                                      Margin="0 3 0 0"/>
+                                <TextBlock x:Name="AddCartrige_text" 
+                           Text="Добавить картридж" 
+                           FontSize="11" 
+                           Margin="5,0,0,0" 
+                           VerticalAlignment="Center" />
                             </StackPanel>
-
-
-
-                        </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="HaveOrnotCartridge_text" Text="Такого картриджа нет" Grid.Row="5"   
+                                    Panel.ZIndex="1" HorizontalAlignment="Center" Height="20" FontSize="11"
+                                   VerticalAlignment="Top" Visibility="Collapsed"
+                                   />
                         <DataGrid x:Name="CartrigeGrid"
                                   Grid.Row="3" 
                                   Margin="10,15,10,0" 
@@ -361,7 +422,7 @@
                                   HorizontalGridLinesBrush="#EDF2F7"
                                   Background="White"
                                   VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled"
+                                  HorizontalScrollBarVisibility="Auto"
                                    >
                             <DataGrid.ContextMenu>
                                 <ContextMenu x:Name="ContextMenu" Background="White"
@@ -404,8 +465,8 @@
                             <DataGrid.ColumnHeaderStyle>
                                 <Style TargetType="DataGridColumnHeader">
                                     <Setter Property="Background" Value="#F1F4F9"/>
-                                    <Setter Property="FontSize" Value="10"/>
-                                    <Setter Property="Padding" Value="12,10"/>
+                                    <Setter Property="FontSize" Value="8"/>
+                                    <Setter Property="Padding" Value="5,7"/>
                                     <Setter Property="FontWeight" Value="SemiBold"/>
                                     <Setter Property="BorderThickness" Value="0"/>
                                 </Style>
@@ -416,8 +477,8 @@
                                 <Style TargetType="DataGridRow">
                                     <Setter Property="Background" Value="#FFFFFF"/>
                                     <Setter Property="Foreground" Value="#2D3748"/>
-                                    <Setter Property="FontSize" Value="9"/>
-                                    <Setter Property="Height" Value="35"/>
+                                    <Setter Property="FontSize" Value="7"/>
+                                    <Setter Property="Height" Value="20"/>
                                     <Setter Property="BorderThickness" Value="0"/>
 
                                     <Style.Triggers>
@@ -434,30 +495,60 @@
                                 <DataGridTextColumn 
                                     Header="Модель"
                                     Binding="{Binding Model}"
-                                    Width="150"
+                                    Width="110"
                                     ElementStyle="{StaticResource CellTextStyle}"/>
                                 <DataGridTextColumn 
                                     Header="Серийный номер" 
                                     Binding="{Binding SerialNumber}"
-                                    Width="150"
+                                    Width="130"
                                     ElementStyle="{StaticResource CellTextStyle}"/>
                                 <DataGridTextColumn
                                     Header="Принтер"
                                     Binding="{Binding Printers.PrinterName, 
                                     TargetNullValue='Не установлен',FallbackValue='Не установлен'}"
-                                    Width="150"
+                                    Width="110"
                                     ElementStyle="{StaticResource CellTextStyle}"
                                     />
                                 <DataGridTextColumn
                                     Header="Дата покупки"
                                     Binding="{Binding DataPurchase, StringFormat=dd:MM:yyyy}"
-                                    Width="150"
+                                    Width="120"
                                     ElementStyle="{StaticResource CellTextStyle}"
                                     />
                                 <DataGridTextColumn
                                     Header="Статус"
                                     Binding="{Binding Status}"
-                                    Width="*"
+                                    Width="120"
+                                    ElementStyle="{StaticResource CellTextStyle}"
+                                    />
+                                <DataGridTextColumn
+                                    Header="Тип"
+                                    Binding="{Binding Type}"
+                                    Width="130"
+                                    ElementStyle="{StaticResource CellTextStyle}"
+                                    />
+                                <DataGridTextColumn
+                                    Header="Дата установки"
+                                    Binding="{Binding DataInstall}"
+                                    Width="130"
+                                    ElementStyle="{StaticResource CellTextStyle}"
+                                    />
+                                <DataGridTextColumn
+                                    Header="Цена"
+                                    Binding="{Binding Price}"
+                                    Width="110"
+                                    ElementStyle="{StaticResource CellTextStyle}"
+                                    />
+                                <DataGridTextColumn
+                                    Header="Ресурс (страниц)"
+                                    Binding="{Binding ResourcePage}"
+                                    Width="110"
+                                    ElementStyle="{StaticResource CellTextStyle}"
+                                    />
+                                <DataGridTextColumn
+                                    Header="Тип печати"
+                                    Binding="{Binding Color}"
+                                    Width="110"
                                     ElementStyle="{StaticResource CellTextStyle}"
                                     />
                             </DataGrid.Columns>

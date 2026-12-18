@@ -10,10 +10,11 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using WebApplication2.Models;
-using WpfApp1.Classes;
+using ClassLibrary.Entities;
 using WpfApp1.Models;
 using WpfApp1.ViewsModel;
+using System.Net.Http;
+using System.Net.Http.Json;
 
 namespace WpfApp1.View
 {
@@ -31,11 +32,14 @@ namespace WpfApp1.View
         }
         private async void LoadDataForEditCartrige() 
         {
-            using (var db = new DbConext()) 
-            {
-                Edit_Model.ItemsSource = await db.Cartriges.Select(c=>c.Model).Distinct().ToListAsync();
-                Edit_Printer.ItemsSource = await db.Printers.ToListAsync();
-            }
+            using var client = new HttpClient { BaseAddress = new Uri("https://localhost:7171/") };
+
+            var list = await client.GetFromJsonAsync<List<Cartriges>>("api/cartridge");
+
+            if (list != null)
+                Edit_Model.ItemsSource = list.Select(c => c.Model).Distinct().ToList();
+
+            Edit_Printer.ItemsSource = await client.GetFromJsonAsync<List<Printers>>("api/cartridge/printers");
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
